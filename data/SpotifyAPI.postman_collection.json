@@ -1,0 +1,202 @@
+{
+	"info": {
+		"_postman_id": "f849c2e7-7655-44df-9574-a8d35bce6da7",
+		"name": "SpotifyAPI",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48805609"
+	},
+	"item": [
+		{
+			"name": "getHealth",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/api/health",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"health"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getArtists",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/api/artisti",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"artisti"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getArtist",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/api/artisti/{{id}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"artisti",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getSongs",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/api/canzoni",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"canzoni"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getSong",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/api/canzoni/{{id}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"canzoni",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getSongsFromArtist",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/api/artisti/{{id}}/canzoni",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"artisti",
+						"{{id}}",
+						"canzoni"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "postArtist",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"nome\": {{nomeArtista}},\r\n  \"paese\": {{nomePaese}},\r\n  \"genere\": {{nomeGenere}}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/artisti",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"artisti"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "putArtist",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"nome\": {{nomeArtista}},\r\n  \"paese\": {{nomePaese}},\r\n  \"genere\": {{nomeGenere}}\r\n}"
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/artisti/{{id}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"artisti",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "deleteArtist",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "{{baseURL}}/api/artisti/{{id}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"api",
+						"artisti",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "http://localhost:4567",
+			"type": "default"
+		}
+	]
+}
