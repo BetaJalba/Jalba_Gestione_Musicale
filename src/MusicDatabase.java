@@ -72,43 +72,45 @@ public class MusicDatabase {
     }
 
     public String selectArtists() {
-        String query = "SELECT a.id, a.nome AS artist_name, " +
-                "GROUP_CONCAT(s.title) AS songs " +
+        String query = "SELECT a.id AS artist_id, a.nome AS artist_name, " +
+                "GROUP_CONCAT(s.titolo) AS songs " +
                 "FROM artists a " +
                 "LEFT JOIN songs s ON s.artista = a.id " +
-                "GROUP BY a.id, a.nome";
+                "GROUP BY a.id, a.nome " +
+                "ORDER BY a.id";
 
-        String result = "";
+        StringBuilder result = new StringBuilder();
 
         try (ResultSet res = executeQuery(query)) {
-            return result;
-        }
-        catch (SQLException e) {
+            while (res != null && res.next()) {
+                result.append(res.getInt("artist_id")).append("\t")
+                        .append(res.getString("artist_name")).append("\t")
+                        .append(res.getString("songs")).append("\n");
+            }
+        } catch (SQLException e) {
             System.err.println("Errore di query: " + e.getMessage());
         }
 
-        return result;
+        return result.toString();
     }
 
     public String selectArtist(int id) {
         String query = "SELECT a.id AS artist_id, a.nome AS artist_name, " +
-                "GROUP_CONCAT(s.title) AS songs " +
+                "GROUP_CONCAT(s.titolo) AS songs " +
                 "FROM artists a " +
                 "LEFT JOIN songs s ON s.artista = a.id " +
-                "GROUP BY a.id, a.nome " +
-                "WHERE a.id = ?";
+                "WHERE a.id = ? " +
+                "GROUP BY a.id, a.nome";
 
         StringBuilder result = new StringBuilder();
 
         try (ResultSet res = executeQuery(query, id)) {
-            while(res != null && res.next()) {
-                result.append(res.getString("artist_id")).append("\t");
-                result.append(res.getString("artist_name")).append("\t");
-                result.append(res.getString("songs")).append("\n");
+            while (res != null && res.next()) {
+                result.append(res.getInt("artist_id")).append("\t")
+                        .append(res.getString("artist_name")).append("\t")
+                        .append(res.getString("songs")).append("\n");
             }
-            return result.toString();
-        }
-        catch (SQLException e) {
+        } catch (SQLException e) {
             System.err.println("Errore di query: " + e.getMessage());
         }
 
@@ -200,15 +202,15 @@ public class MusicDatabase {
     }
 
     public int createSong(MusicSong song, int id) {
-        String query = "INSERT INTO songs VALUES (?, ?, ?, ?)";
+        String query = "INSERT INTO songs(titolo, durata, anno_pubblicazione, artista) VALUES (?, ?, ?, ?)";
 
-        return executeUpdate(query, song.titolo(), song.durata(), song.annoPubblicazione(), id);
+        return executeUpdate(query, song.getTitolo(), song.getDurata(), song.getAnnoPubblicazione(), id);
     }
 
     public int updateSong(MusicSong song, int idArtist, int id) {
         String query = "UPDATE songs SET titolo = ?, durata = ?, anno_pubblicazione = ?, artista = ? WHERE id = ?";
 
-        return executeUpdate(query, song.titolo(), song.durata(), song.annoPubblicazione(), idArtist, id);
+        return executeUpdate(query, song.getTitolo(), song.getDurata(), song.getAnnoPubblicazione(), idArtist, id);
     }
 
     public int deleteSong(int id) {
