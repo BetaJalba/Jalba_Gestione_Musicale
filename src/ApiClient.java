@@ -53,30 +53,6 @@ public class ApiClient implements MusicRequestables {
         if (requestItem == null)
             throw new RuntimeException("Request not found: " + requestName);
 
-        /*
-            Single request formatted like this
-
-            "name": "DeleteArtist",
-            "request": {
-                "method": "DELETE",
-                "header": [],
-                "body": {
-                    "mode": "raw",
-                    "raw": ""
-                },
-                "url": {
-                    "raw": "{{baseURL}}/api/artisti/{{id}}",
-                    "host": [
-                        "{{baseURL}}"
-                    ],
-                    "path": [
-                        "api",
-                        "artisti",
-                        "{{id}}"
-                    ]
-                }
-         */
-
         JsonNode req = requestItem.get("request");
         String method = req.get("method").asText();
         String url = req.get("url").get("raw").asText();

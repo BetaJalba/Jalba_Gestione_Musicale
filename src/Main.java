@@ -26,17 +26,19 @@ public class Main {
         boolean running = true;
 
         while (running) {
-            System.out.println("\n==== Music Catalog Menu ====");
-            System.out.println("1. Explore all songs (API)");
-            System.out.println("2. Search song by ID (API)");
-            System.out.println("3. List all artists (API)");
-            System.out.println("4. View artist details (API) and save to local DB");
-            System.out.println("5. Add new artist to local DB");
-            System.out.println("6. Update existing artist in local DB");
-            System.out.println("7. Delete artist from local DB");
-            System.out.println("8. View local collection (DB)");
-            System.out.println("0. Exit");
-            System.out.print("Choose an option: ");
+            System.out.print(
+                    """
+                    ==== Music Catalog Menu ====
+                    1. Explore all songs (API)
+                    2. Search song by ID (API)
+                    3. List all artists (API
+                    4. View artist details (API) and save to local DB
+                    5. Add new artist to local DB
+                    6. Update existing artist in local DB
+                    7. Delete artist from local DB
+                    8. View local collection (DB)
+                    0. Exit
+                    Choose an option: """);
 
             String choice = scanner.nextLine();
 
@@ -72,8 +74,7 @@ public class Main {
                     System.out.println(artist);
 
                     System.out.print("Save this artist to local DB? (y/n): ");
-                    String save = scanner.nextLine();
-                    if (save.equalsIgnoreCase("y")) {
+                    if (scanner.nextLine().equalsIgnoreCase("y")) {
                         // First, insert the artist
                         int result = database.createArtist(artist);
                         if (result > 0) {
@@ -170,7 +171,7 @@ public class Main {
         return list;
     }
 
-    private static MusicArtist parseArtist(String json) {
+    public static MusicArtist parseArtist(String json) {
         try {
             JsonNode node = mapper.readTree(json);
             return parseArtistNode(node);
@@ -200,7 +201,7 @@ public class Main {
         return new MusicArtist(id, nome, paese, genere, songs.toArray(new MusicSong[0]));
     }
 
-    private static List<MusicSong> parseSongs(String json) {
+    public static List<MusicSong> parseSongs(String json) {
         List<MusicSong> list = new ArrayList<>();
         try {
             JsonNode root = mapper.readTree(json);
